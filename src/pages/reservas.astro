@@ -1,0 +1,147 @@
+---
+import { Image } from 'astro:assets';
+import { casa, zap } from '../casa';
+import mesa from '../fotos/peixe-pedacinho.jpg';
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Reservar mesa no Pedacinho do Céu, Pântano do Sul" descricao="Veja os horários com lugar e peça sua mesa no Pedacinho do Céu, de frente para o mar no Pântano do Sul. A equipe confirma.">
+  <section class="dentro reserva">
+    <div>
+      <h1>Reservar mesa</h1><p>Escolha o dia e veja os horários com lugar. <b>A mesa só fica garantida quando a equipe confirmar.</b></p>
+      <p class="aviso" id="aviso" hidden></p>
+      <form id="reserva" novalidate>
+        <label>Dia<input name="data" type="date" required /></label>
+        <label>Quantas pessoas<input name="pessoas" type="number" inputmode="numeric" min="1" required value="2" /></label>
+        <fieldset class="toda horas"><legend>Hora</legend><p class="nota" id="situacao" role="status">Escolha o dia para ver os horários.</p><div id="horas"></div></fieldset>
+        <label class="toda">Seu nome<input name="nome" autocomplete="name" required maxlength="80" /></label>
+        <label>Telefone com DDD<input name="telefone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" /></label>
+        <label><span>E-mail <small>Opcional, para receber a resposta</small></span><input name="email" type="email" autocomplete="email" maxlength="120" /></label>
+        <label id="area" hidden><span>Onde prefere ficar <small>Opcional</small></span><select name="area"><option value="">Tanto faz</option></select></label>
+        <label><span>Ocasião <small>Opcional</small></span><select name="ocasiao"><option value="">Nenhuma em especial</option><option>Aniversário</option><option>Almoço em família</option><option>Encontro de amigos</option><option>Empresa</option><option>Outra</option></select></label>
+        <label class="toda"><span>Algum pedido? <small>Opcional</small></span><textarea name="observacoes" rows="3" maxlength="400" placeholder="Cadeira de bebê, alergia, mesa no deque"></textarea></label>
+        <label class="isca" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off" /></label>
+        <p class="erro toda" role="alert" hidden></p>
+        <button class="botao toda">Pedir a mesa</button>
+      </form>
+      <p class="nota">Usamos seus dados só para esta reserva. Veja a <a href="/privacidade">política de privacidade</a>.</p>
+      <section id="pronto" class="cartao" tabindex="-1" hidden></section>
+      <noscript><p class="aviso">Para reservar sem JavaScript, ligue para {casa.telefone} ou <a href={zap('Olá! Gostaria de reservar uma mesa.')}>chame no WhatsApp</a>.</p></noscript>
+    </div>
+    <div class="lado">
+      <aside><Image src={mesa} alt="Peixe na chapa na mesa, com a caixinha de madeira do Pedacinho do Céu ao fundo" widths={[420, 675]} sizes="(max-width: 700px) 100vw, 420px" />
+        <h2>Prefere falar com a gente?</h2><p><a class="grande" href={`tel:${casa.tel}`}>{casa.telefone}</a><br /><a href={zap('Olá! Gostaria de reservar uma mesa.')}>Chamar no WhatsApp</a></p><p>Mesa de frente para o mar depende do movimento do dia. Vai atrasar? Avise, para a equipe segurar o lugar.</p></aside>
+      <form id="minha" class="cartao" novalidate>
+        <h2>Já reservou?</h2><p>Consulte ou cancele com o código que você recebeu.</p>
+        <label>Código<input name="codigo" required maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" /></label>
+        <label>4 últimos números do telefone<input name="telefone_final" required inputmode="numeric" maxlength="4" autocomplete="off" /></label>
+        <p class="erro" role="alert" hidden></p>
+        <button class="botao vazado">Consultar</button>
+        <div id="achada" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+  <script>
+    type Hora = { hora: string; livre: boolean };
+    type Reserva = { codigo: string; data: string; hora: string; pessoas: number; situacao: string; status: string; pode_cancelar: boolean };
+    const id = <T extends HTMLElement>(x: string) => document.getElementById(x) as T;
+    const f = id<HTMLFormElement>('reserva'), erro = f.querySelector<HTMLElement>('.erro')!, botao = f.querySelector<HTMLButtonElement>('button')!, horas = id('horas'), situacao = id('situacao');
+    const c = (n: string, onde = f) => onde.elements.namedItem(n) as HTMLInputElement;
+    const el = (tag: string, texto = '', classe = '') => { const e = document.createElement(tag); e.textContent = texto; if (classe) e.className = classe; return e; };
+    // Hoje no fuso de Florianópolis, não no do aparelho.
+    const hoje = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+    const extenso = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+    const gente = (n: number) => `${n} ${n === 1 ? 'pessoa' : 'pessoas'}`;
+    let maximo = 80, vez = 0;
+    c('data').min = hoje;
+
+    async function api(corpo?: object, busca = '') {
+      const r = await fetch(`/api/reservas${busca}`, corpo ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) } : {}).catch(() => null);
+      const j = await r?.json().catch(() => null);
+      if (!r?.ok || !j) throw new Error(j?.erro || 'Sem conexão com o restaurante. Tente de novo ou ligue para (48) 3237-7280.');
+      return j;
+    }
+    const falha = (n: string, t: string) => { erro.textContent = t; erro.hidden = false; if (n) { c(n).setAttribute('aria-invalid', 'true'); c(n).focus(); } };
+    const limpa = () => { erro.hidden = true; f.querySelectorAll('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid')); };
+
+    async function mostrarHoras() {
+      const data = c('data').value, n = Number(c('pessoas').value), minha = ++vez;
+      const escolhida = f.querySelector<HTMLInputElement>('[name=hora]:checked')?.value;
+      horas.replaceChildren();
+      if (!data) return void (situacao.textContent = 'Escolha o dia para ver os horários.');
+      if (n > maximo) return void (situacao.textContent = `Para mais de ${maximo} pessoas, ligue: (48) 3237-7280.`);
+      situacao.textContent = 'Vendo os horários...';
+      try {
+        const d = await api(undefined, `?data=${data}&pessoas=${n > 0 ? n : 1}`);
+        if (minha !== vez) return;
+        if (!d.ativo) return void (situacao.textContent = 'As reservas pelo site estão pausadas. Ligue para (48) 3237-7280.');
+        const livres = d.horarios.filter((h: Hora) => h.livre).length;
+        situacao.textContent = d.fechado ? `Sem reservas neste dia${d.motivo ? `: ${d.motivo}` : ''}.` : livres ? `${extenso(data)[0].toUpperCase()}${extenso(data).slice(1)}, ${gente(n)}.` : 'Não há mais horário com lugar neste dia. Tente outro ou ligue.';
+        if (!d.fechado) d.horarios.forEach((h: Hora) => {
+          const l = el('label'), i = document.createElement('input');
+          Object.assign(i, { type: 'radio', name: 'hora', value: h.hora, disabled: !h.livre, checked: h.livre && h.hora === escolhida });
+          l.append(i, el('span', h.hora)); if (!h.livre) l.title = 'Lotado'; horas.append(l);
+        });
+      } catch (e) { if (minha === vez) situacao.textContent = (e as Error).message; }
+    }
+    let espera = 0;
+    c('data').addEventListener('change', mostrarHoras);
+    c('pessoas').addEventListener('input', () => { clearTimeout(espera); espera = window.setTimeout(mostrarHoras, 350); });
+
+    api().then((d) => {
+      maximo = d.max_pessoas; c('data').max = d.ate;
+      if (d.aviso) { id('aviso').textContent = d.aviso; id('aviso').hidden = false; }
+      if (d.areas.length) { d.areas.forEach((a: string) => c('area').append(new Option(a))); id('area').hidden = false; }
+      if (!d.ativo) situacao.textContent = 'As reservas pelo site estão pausadas. Ligue para (48) 3237-7280.';
+    }).catch((e) => { situacao.textContent = e.message; });
+
+    function ficha(r: Reserva, titulo: string, texto: string) {
+      const dl = el('dl');
+      ([['Quando', `${extenso(r.data)}, ${r.hora}`], ['Mesa para', gente(r.pessoas)], ['Situação', r.situacao], ['Código', r.codigo]] as const).forEach(([a, b]) => { const d = el('div'); d.append(el('dt', a), el('dd', b)); dl.append(d); });
+      return [el('h2', titulo), el('p', texto), dl];
+    }
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault(); limpa();
+      const v = Object.fromEntries(new FormData(f)) as Record<string, string>, n = Number(v.pessoas), tel = v.telefone.replace(/\D/g, '');
+      if (!v.data) return falha('data', 'Escolha o dia.');
+      if (v.data < hoje) return falha('data', 'Esse dia já passou.');
+      if (!Number.isInteger(n) || n < 1) return falha('pessoas', 'Informe quantas pessoas vêm.');
+      if (n > maximo) return falha('pessoas', `Para mais de ${maximo} pessoas, ligue: (48) 3237-7280.`);
+      if (!v.hora) { falha('', 'Escolha um dos horários com lugar.'); return horas.querySelector<HTMLInputElement>('input:enabled')?.focus(); }
+      if (v.nome.trim().length < 2) return falha('nome', 'Escreva seu nome.');
+      if (tel.length < 10) return falha('telefone', 'Escreva o telefone com DDD.');
+      if (v.email && !c('email').checkValidity()) return falha('email', 'Confira o e-mail.');
+      botao.disabled = true; botao.textContent = 'Enviando...';
+      try {
+        const { reserva: r, email_enviado } = await api({ acao: 'pedir', ...v });
+        const p = id('pronto');
+        p.replaceChildren(...ficha(r, 'Pedido recebido', email_enviado ? 'Mandamos um resumo para o seu e-mail e avisamos quando a equipe confirmar.' : 'A equipe confirma pelo telefone que você deixou. Guarde o código para consultar ou cancelar.'));
+        const z = el('a', 'Avisar também no WhatsApp', 'botao vazado') as HTMLAnchorElement;
+        z.href = `https://wa.me/554832377280?text=${encodeURIComponent(`Olá! Pedi uma mesa pelo site.\nCódigo: ${r.codigo}\nNome: ${v.nome}\nDia: ${r.data.split('-').reverse().join('/')} às ${r.hora}\nPessoas: ${r.pessoas}`)}`;
+        z.target = '_blank'; z.rel = 'noopener'; p.append(z);
+        f.hidden = true; p.hidden = false; p.focus(); p.scrollIntoView({ block: 'center' });
+        c('codigo', m).value = r.codigo; c('telefone_final', m).value = tel.slice(-4);
+      } catch (x) { falha('', (x as Error).message); mostrarHoras(); }
+      botao.disabled = false; botao.textContent = 'Pedir a mesa';
+    });
+
+    const m = id<HTMLFormElement>('minha'), achada = id('achada'), erroM = m.querySelector<HTMLElement>('.erro')!;
+    const chave = () => ({ codigo: c('codigo', m).value.trim().toUpperCase(), telefone_final: c('telefone_final', m).value.replace(/\D/g, '') });
+    async function ver(acao: 'consultar' | 'cancelar') {
+      erroM.hidden = true; const bs = m.querySelectorAll('button'); bs.forEach((b) => (b.disabled = true));
+      try {
+        const { reserva: r } = await api({ acao, ...chave() }) as { reserva: Reserva };
+        achada.replaceChildren(...ficha(r, r.status === 'cancelada' ? 'Reserva cancelada' : 'Sua reserva', acao === 'cancelar' ? 'Pronto, o lugar foi liberado.' : r.status === 'pendente' ? 'A equipe ainda vai responder.' : ''));
+        if (r.pode_cancelar) {
+          const b = el('button', 'Cancelar esta reserva', 'botao vazado') as HTMLButtonElement; b.type = 'button';
+          b.onclick = () => { if (b.dataset.ok) return void ver('cancelar'); b.dataset.ok = '1'; b.textContent = 'Toque de novo para cancelar'; };
+          achada.append(b);
+        }
+      } catch (e) { achada.replaceChildren(); erroM.textContent = (e as Error).message; erroM.hidden = false; }
+      bs.forEach((b) => (b.disabled = false));
+    }
+    m.addEventListener('submit', (e) => { e.preventDefault(); ver('consultar'); });
+    // o e-mail traz o código no endereço
+    const cod = new URLSearchParams(location.search).get('codigo');
+    if (cod && /^[A-Z2-9]{8}$/i.test(cod)) { c('codigo', m).value = cod.toUpperCase(); m.scrollIntoView({ block: 'center' }); c('telefone_final', m).focus({ preventScroll: true }); }
+  </script>
+</Base>
