@@ -63,3 +63,7 @@ Fotos de banco de imagem, preços desatualizados, robô de conversa, cupom, envi
 ## Testes e cópia
 
 O trabalho é feito em `estevam5s/restpedacinhodoceu.com.br`. A cada push, um serviço próprio copia o repositório para [sistemas-saas-restaurante](https://github.com/sistemas-saas-restaurante) em segundos, e lá o fluxo [`CI`](.github/workflows/ci.yml) roda testes, compilação e procura por segredos. A cópia é de mão única: não edite na organização. Push não publica o sistema.
+
+## Guia do visitante
+
+/guia reúne, por assunto, as páginas de apoio. Nove delas saem de src/guia.ts, montadas por src/pages/[guia].astro com as peças que já existiam no site: primeira-vez, roteiro, lagoinha-do-leste, tainha, camarao, criancas, alergias, reconstrucao e perguntas. Para criar outra, acrescente um item em src/guia.ts: a rota, o rodapé e o mapa do site se atualizam sozinhos (só a lista da página /guia é escolhida à mão).

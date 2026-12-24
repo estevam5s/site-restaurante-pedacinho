@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import caipirinha from '../fotos/caipirinha.jpg';
+import historia from '../fotos/mural-historia.jpg';
+import peixe from '../fotos/peixe-pedacinho.jpg';
+import { paginas } from '../guia';
+import Base from '../layouts/Base.astro';
+const acha = (r: string[]) => r.map((x) => paginas.find((p) => p.rota === x)!).map((p) => [`/${p.rota}`, p.nome, p.resumo]);
+const visita = [...acha(['primeira-vez', 'roteiro', 'criancas', 'alergias', 'perguntas']), ['/grupos', 'Grupos e aniversários', 'Quanto pedir e o que avisar antes.'], ['/contato', 'Como chegar', 'Carro, ônibus, mapa e telefone.']];
+const lugar = [...acha(['lagoinha-do-leste', 'tainha', 'reconstrucao']), ['/praia', 'A praia', 'O que fazer antes e depois do almoço.'], ['/historia', 'Nossa história', 'O quiosque, o nome e a Capitã Zenaide.']];
+const mesa = [...acha(['camarao']), ['/cardapio', 'Cardápio', 'Tudo o que a cozinha faz.'], ['/cozinha', 'Cozinha da ilha', 'Pirão, casquinha de siri e outras palavras.']];
+const partes = [['Para planejar a visita', visita, peixe, 'Peixe na chapa servido na mesa'], ['Para conhecer o lugar', lugar, historia, 'Pintura na parede externa: um pescador, um cachorro de quepe e a Capitã no barco'], ['Para escolher na mesa', mesa, caipirinha, 'Caipirinha em frente ao mar no pôr do sol']] as const;
+---
+<Base titulo="Guia do visitante: Pântano do Sul e Pedacinho do Céu" descricao="Roteiro, trilha da Lagoinha do Leste, tempo de tainha, crianças, alergias e o que pedir: tudo para planejar o dia no Pântano do Sul.">
+  <section class="titulo dentro"><h1>Guia do visitante</h1><p>O que contamos na mesa para quem pergunta, reunido por assunto.</p></section>
+  {partes.map(([t, itens, foto, alt], k) => (
+    <section class:list={['secao dentro', { vira: k % 2 }]}>
+      <div class="lista"><h2>{t}</h2><ul>{itens.map(([h, n, d]) => <li><b><a href={h}>{n}</a></b><span>{d}</span></li>)}</ul></div>
+      <div class="fotos n1"><Image src={foto} alt={alt} widths={[480, 960]} sizes="(max-width: 700px) 100vw, 560px" /></div>
+    </section>))}
+  <section class="chama"><div class="dentro"><h2>Já sabe quando vem?</h2><p>Todos os dias, das 10h às 23h.</p><a class="botao" href="/reservas">Reservar mesa</a></div></section>
+</Base>

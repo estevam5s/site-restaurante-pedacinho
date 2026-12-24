@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import { paginas, type Pagina } from '../guia';
+import Base from '../layouts/Base.astro';
+export const getStaticPaths = () => paginas.map((p) => ({ params: { guia: p.rota }, props: { p } }));
+const { p } = Astro.props as { p: Pagina };
+const semTag = (t: string) => t.replace(/<[^>]+>/g, '');
+const duvidas = p.blocos.flatMap((b) => (b.tipo === 'duvidas' ? b.itens : []));
+const extra = duvidas.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: duvidas.map(([name, t]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text: semTag(t) } })) } : undefined;
+let lado = 0;
+---
+<Base titulo={p.titulo} descricao={p.descricao} extra={extra}>
+  <section class="titulo dentro"><h1>{p.h1}</h1><p>{p.abre}</p>{p.botoes && <p class="acoes">{p.botoes.map(([h, n], i) => <a class:list={['botao', { vazado: i }]} href={h}>{n}</a>)}</p>}</section>
+  {p.blocos.map((b) => {
+    if (b.tipo === 'lista') return (
+      <section class:list={['secao dentro', { vira: lado++ % 2 }]}>
+        <div class="lista"><h2>{b.titulo}</h2>{b.intro && <p class="solto">{b.intro}</p>}<ul>{b.itens.map(([n, d]) => <li><b>{n}</b><span>{d}</span></li>)}</ul></div>
+        <div class:list={['fotos', `n${b.fotos.length}`]}>{b.fotos.map(([f, a], i) => <Image src={f} alt={a} widths={i ? [300, 600] : [480, 960]} sizes={i ? '(max-width: 700px) 50vw, 270px' : '(max-width: 700px) 100vw, 560px'} />)}</div>
+      </section>);
+    if (b.tipo === 'quadro') return <section class="dentro servico guia"><h2>{b.titulo}</h2><dl>{b.itens.map(([n, d]) => <div><dt>{n}</dt><dd>{d}</dd></div>)}</dl></section>;
+    if (b.tipo === 'duvidas') return <section class="dentro duvidas guia"><h2>{b.titulo}</h2><div>{b.itens.map(([q, r]) => <details><summary>{q}</summary><p set:html={r} /></details>)}</div></section>;
+    if (b.tipo === 'links') return <section class="dentro duvidas guia"><h2>{b.titulo}</h2><ul class="links">{b.itens.map(([h, n]) => <li><a href={h}>{n}</a></li>)}</ul></section>;
+    return <article class="conta">{b.partes.map((t) => <><h2>{t.titulo}</h2>{t.textos.map((x) => <p>{x}</p>)}{t.foto && <figure class="alta"><Image src={t.foto[0]} alt={t.foto[1]} widths={[400, 840]} sizes="(max-width: 700px) 100vw, 420px" />{t.legenda && <figcaption>{t.legenda}</figcaption>}</figure>}</>)}</article>;
+  })}
+  <section class="chama"><div class="dentro"><h2>{p.chama.titulo}</h2><p>{p.chama.texto}</p><a class="botao" href={p.chama.href}>{p.chama.botao}</a></div></section>
+</Base>

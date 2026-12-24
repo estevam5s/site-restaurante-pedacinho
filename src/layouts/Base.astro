@@ -3,11 +3,12 @@ import '@fontsource/lilita-one';
 import '@fontsource-variable/figtree';
 import '../estilo.css';
 import { casa } from '../casa';
+import { paginas } from '../guia';
 interface Props { titulo: string; descricao: string; ceu?: boolean; extra?: object }
 const { titulo, descricao, ceu = false, extra } = Astro.props;
 const rota = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$|\/$/, '') || '/';
 const url = new URL(rota, Astro.site).href;
-const menu = [['/cardapio', 'Cardápio'], ['/historia', 'Nossa história'], ['/praia', 'A praia'], ['/reservas', 'Reservas'], ['/contato', 'Como chegar']];
+const menu = [['/cardapio', 'Cardápio'], ['/historia', 'Nossa história'], ['/praia', 'A praia'], ['/guia', 'Guia'], ['/reservas', 'Reservas'], ['/contato', 'Como chegar']];
 const dados = {
   '@context': 'https://schema.org', '@type': 'Restaurant', name: casa.nome, url: Astro.site!.href, telephone: casa.tel, email: casa.email,
   image: new URL('/compartilhar.jpg', Astro.site).href, servesCuisine: ['Frutos do mar', 'Culinária açoriana'], hasMenu: casa.cardapio, acceptsReservations: true,
@@ -51,7 +52,7 @@ const dados = {
         <address>{casa.rua}<br />{casa.bairro}<br /><a href={casa.mapa}>Abrir no mapa</a></address>
         <p>Todos os dias, das 10h às 23h.<br />Em feriado ou dia de chuva forte, ligue antes.<br /><a href={`tel:${casa.tel}`}>{casa.telefone}</a></p>
         <p><a href={casa.instagram}>Instagram</a><br /><a href={casa.facebook}>Facebook</a><br /><a href={`mailto:${casa.email}`}>{casa.email}</a></p>
-        <p class="rodape">{menu.map(([h, n]) => <a href={h}>{n}</a>)}<a href="/grupos">Grupos</a><a href="/cozinha">Cozinha da ilha</a><a href={casa.cardapio}>Cardápio digital</a><a href={casa.blog}>Blog</a><a href="/privacidade">Privacidade</a></p>
+        <p class="rodape">{menu.map(([h, n]) => <a href={h}>{n}</a>)}<a href="/grupos">Grupos</a><a href="/cozinha">Cozinha da ilha</a>{paginas.map((p) => <a href={`/${p.rota}`}>{p.nome}</a>)}<a href={casa.cardapio}>Cardápio digital</a><a href={casa.blog}>Blog</a><a href="/privacidade">Privacidade</a></p>
       </div>
     </footer>
     <script>
