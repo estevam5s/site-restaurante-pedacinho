@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import { casa, zap } from '../casa';
+import fachada from '../fotos/fachada.jpg';
+import petiscos from '../fotos/petiscos-variados.jpg';
+import pasteis from '../fotos/pasteis.jpg';
+import moqueca from '../fotos/moqueca.jpg';
+import Base from '../layouts/Base.astro';
+const contas = [
+  ['Pratos da casa', 'Servem duas pessoas. Para dez, conte cinco pratos e ajuste pelos petiscos.'],
+  ['Petiscos no centro', 'Os Petiscos da Capitã juntam camarão à milanesa, lula à dorê, bolinho de bacalhau, isca de peixe, casquinha de siri e fritas.'],
+  ['Quem come sozinho', 'O prato individual sai por 60% do valor. Os marcados com asterisco no cardápio digital não têm meia porção.'],
+  ['Quem não come frutos do mar', 'Frango à milanesa, strogonoff de frango, salada da casa, fritas e mandioca.'],
+  ['Crianças', 'Prato kids com peito de frango, arroz, feijão, cenoura e tomate.'],
+];
+const avisar = [
+  ['Quantas pessoas', 'O número certo ajuda a juntar as mesas antes de vocês chegarem.'],
+  ['Dia e hora', 'Se puder, dê uma segunda opção de horário.'],
+  ['Alergias', 'A cozinha trabalha com camarão, siri, lula, marisco e peixe o dia todo.'],
+  ['Crianças e quem precisa de apoio', 'Conte se há cadeirantes, idosos ou carrinho de bebê. O restaurante fica na areia, e a equipe orienta a melhor chegada.'],
+  ['O motivo', 'Aniversário, encontro de família ou passeio de grupo. Se quiserem algo diferente, combinem pelo telefone.'],
+];
+---
+<Base titulo="Grupos, aniversários e famílias no Pedacinho do Céu" descricao="Como reservar para um grupo no Pântano do Sul: quantos pratos pedir, o que avisar antes e como falar com a equipe.">
+  <section class="titulo dentro"><h1>Mesa grande, pé na areia</h1><p>Família inteira, aniversário ou turma de passeio: com aviso, a equipe junta as mesas e a cozinha se prepara.</p><p class="acoes"><a class="botao" href="/reservas">Reservar mesa</a><a class="botao vazado" href={zap('Olá! Quero combinar uma mesa para um grupo.')}>Combinar no WhatsApp</a></p></section>
+  <section class="secao dentro">
+    <div class="lista"><h2>Quanto pedir</h2><ul>{contas.map(([n, d]) => <li><b>{n}</b><span>{d}</span></li>)}</ul></div>
+    <div class="fotos n3"><Image src={petiscos} alt="Petiscos variados com laranja" widths={[480, 960]} sizes="(max-width: 700px) 100vw, 560px" /><Image src={pasteis} alt="Pastéis fritos com limão" widths={[300, 600]} sizes="(max-width: 700px) 50vw, 270px" /><Image src={moqueca} alt="Moqueca com pimentão e coentro" widths={[300, 600]} sizes="(max-width: 700px) 50vw, 270px" /></div>
+  </section>
+  <section class="secao dentro vira">
+    <div class="lista"><h2>O que avisar antes</h2><ul>{avisar.map(([n, d]) => <li><b>{n}</b><span>{d}</span></li>)}</ul></div>
+    <div class="fotos n1"><Image src={fachada} alt="O restaurante na areia, com deque e mesas do lado de fora" widths={[480, 960]} sizes="(max-width: 700px) 100vw, 560px" /></div>
+  </section>
+  <section class="chama"><div class="dentro"><h2>Conte quantos vêm</h2><p>{casa.telefone}, todos os dias, das 10h às 23h.</p><a class="botao" href="/reservas">Reservar mesa</a></div></section>
+</Base>

@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import { casa, zap } from '../casa';
+import fachada from '../fotos/fachada.jpg';
+import Base from '../layouts/Base.astro';
+const duvidas = [
+  ['Os pratos servem quantas pessoas?', 'Duas. O prato individual sai por 60% do valor, menos os marcados com asterisco no cardápio, que não têm meia porção.'],
+  ['Tem opção sem frutos do mar?', 'Tem. Frango à milanesa, strogonoff de frango, salada da casa, fritas, mandioca e o prato kids estão no cardápio.'],
+  ['Tenho alergia. E agora?', 'Avise quem atender sua mesa antes de pedir. A cozinha trabalha com camarão, siri, lula, marisco e peixe o dia todo.'],
+  ['Cobra taxa de serviço?', 'Sim, 10%.'],
+  ['Preciso reservar?', 'Não é obrigatório. No verão, nos fins de semana e em grupo, vale garantir a mesa antes.'],
+  ['Como sei que a reserva foi aceita?', 'O pedido entra no sistema da equipe na hora. A mesa vale quando alguém confirmar, por e-mail ou pelo telefone que você deixou. Com o código você também consulta no site.'],
+  ['Posso cancelar pelo site?', 'Pode. Na página de reservas, informe o código e os 4 últimos números do telefone.'],
+  ['Tem prato para criança?', 'Tem o prato kids: peito de frango, arroz, feijão, cenoura e tomate.'],
+  ['E se chover?', 'Em dia de chuva forte ou feriado, ligue antes de vir.'],
+];
+---
+<Base titulo="Como chegar ao Pedacinho do Céu, no Pântano do Sul" descricao="Praia do Pântano do Sul, 430, em Florianópolis, a 30 km do centro. Telefone, WhatsApp, horário e perguntas frequentes." extra={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: duvidas.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) }}>
+  <section class="dentro chegar">
+    <div><h1>Como chegar</h1><p class="grande">{casa.rua}<br />{casa.bairro}</p><p>A vila fica no sul da ilha, a 30 km do centro de Florianópolis. O restaurante está na areia, no canto da praia.</p>
+      <p class="acoes"><a class="botao" href={casa.mapa}>Abrir no mapa</a><a class="botao vazado" href={zap('Olá! Tenho uma dúvida.')}>Falar no WhatsApp</a></p>
+      <dl><div><dt>Telefone</dt><dd><a href={`tel:${casa.tel}`}>{casa.telefone}</a></dd></div><div><dt>E-mail</dt><dd><a href={`mailto:${casa.email}`}>{casa.email}</a></dd></div><div><dt>Horário</dt><dd>Todos os dias, das 10h às 23h</dd></div></dl>
+      <h2 class="sub">De carro</h2><p>Siga pela SC-405 e pela SC-406 no sentido sul da ilha, passando pelo Campeche, Morro das Pedras e Armação, até o fim da estrada no Pântano do Sul. No verão o trânsito é pesado: saia cedo.</p>
+      <h2 class="sub">De ônibus</h2><p>Há linhas do Terminal Rio Tavares (TIRIO) para o Pântano do Sul. Confira os horários no site do Consórcio Fênix antes de sair.</p></div>
+    <Image src={fachada} alt="Fachada do restaurante vista da areia" widths={[560, 1120]} sizes="(max-width: 700px) 100vw, 560px" loading="eager" />
+  </section>
+  <section class="dentro duvidas"><h2>Antes de vir</h2><div>{duvidas.map(([p, r]) => <details><summary>{p}</summary><p>{r}</p></details>)}</div></section>
+</Base>

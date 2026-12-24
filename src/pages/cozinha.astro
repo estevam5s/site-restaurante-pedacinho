@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import peixe from '../fotos/peixe-pedacinho.jpg';
+import mariscos from '../fotos/mariscos-vinagrete.jpg';
+import ostras from '../fotos/ostras-gratinadas.jpg';
+import prato from '../fotos/prato-casa.jpg';
+import Base from '../layouts/Base.astro';
+const blog = 'https://blog.restpedacinhodoceu.com.br';
+const palavras = [
+  ['Pirão de peixe', 'Caldo de peixe engrossado com farinha de mandioca. Acompanha quase todos os pratos da casa.'],
+  ['Tainha', 'O peixe do inverno na ilha. Chega em cardume nos meses frios e é pescada da praia, com rede e muita gente puxando.'],
+  ['Casquinha de siri', 'Carne de siri desfiada e temperada, servida na própria casca ou em conchinha.'],
+  ['Marisco', 'Como o mexilhão é chamado por aqui. Vai bem ao vinagrete.'],
+  ['À dorê', 'Passado em farinha e ovo e frito. É o jeito da lula.'],
+  ['Ao bafo', 'Cozido no próprio vapor, com pouca água. É o jeito mais simples do camarão.'],
+  ['Manezinho', 'Quem nasceu na ilha, com sotaque e tudo.'],
+];
+const escolher = [
+  ['Primeira vez aqui', 'Sequência de camarão: isca de peixe, camarão de três jeitos, siri e filé ao molho de camarão no mesmo pedido.'],
+  ['Quer peixe sem rodeio', 'Peixe na brasa ou na chapa, com arroz, feijão e pirão.'],
+  ['Dia frio', 'Moqueca de garoupa ou caldinho de peixe.'],
+  ['Só beliscar', 'Ostra gratinada, pastel de camarão e uma caipira.'],
+  ['Almoço rápido', 'PF do Pescador: peixe ou frango, arroz, feijão, salada e pirão.'],
+];
+const leituras = [['a-pesca-artesanal-que-inspira-nossa-cozinha', 'A pesca artesanal que inspira a cozinha'], ['um-mergulho-no-cardapio-original-do-pedacinho-do-ceu', 'O cardápio original da casa'], ['ingredientes-frescos-e-de-alta-qualidade', 'De onde vêm os ingredientes']];
+---
+<Base titulo="Cozinha da ilha: o que é pirão, casquinha de siri e tainha" descricao="Um pequeno dicionário da mesa do Pântano do Sul e uma ajuda para escolher o prato no Pedacinho do Céu.">
+  <section class="titulo dentro"><h1>A cozinha da ilha, em poucas palavras</h1><p>Dona Zenaide aprendeu com a mãe a cozinha tradicional daqui. Se algum nome do cardápio for novo para você, comece por esta página.</p></section>
+  <section class="secao dentro">
+    <div class="lista"><h2>Dicionário da mesa</h2><ul>{palavras.map(([n, d]) => <li><b>{n}</b><span>{d}</span></li>)}</ul></div>
+    <div class="fotos n3"><Image src={peixe} alt="Peixe na chapa servido na mesa" widths={[480, 960]} sizes="(max-width: 700px) 100vw, 560px" /><Image src={mariscos} alt="Mariscos ao vinagrete" widths={[300, 600]} sizes="(max-width: 700px) 50vw, 270px" /><Image src={ostras} alt="Ostras gratinadas" widths={[300, 600]} sizes="(max-width: 700px) 50vw, 270px" /></div>
+  </section>
+  <section class="secao dentro vira">
+    <div class="lista"><h2>Não sabe o que pedir?</h2><ul>{escolher.map(([n, d]) => <li><b>{n}</b><span>{d}</span></li>)}</ul></div>
+    <div class="fotos n1"><Image src={prato} alt="Prato da casa servido" widths={[480, 960]} sizes="(max-width: 700px) 100vw, 560px" /></div>
+  </section>
+  <section class="dentro duvidas"><h2>Para ler com calma</h2><ul class="links">{leituras.map(([u, t]) => <li><a href={`${blog}/${u}`}>{t}</a></li>)}<li><a href="/cardapio">Ver todos os pratos</a></li></ul></section>
+  <section class="chama"><div class="dentro"><h2>Deu fome?</h2><p>Todos os dias, das 10h às 23h, no canto da praia.</p><a class="botao" href="/reservas">Reservar mesa</a></div></section>
+</Base>

@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import { casa } from '../casa';
+import fachada from '../fotos/fachada.jpg';
+import historia from '../fotos/mural-historia.jpg';
+import Base from '../layouts/Base.astro';
+const blog = 'https://blog.restpedacinhodoceu.com.br';
+const passeios = [
+  ['Caminhar na areia', 'A praia é comprida e larga. Dá para ir de uma ponta à outra antes do almoço.'],
+  ['Ver os barcos', 'Os pescadores da vila chegam durante todo o dia com peixe, camarão, lula e marisco.'],
+  ['Trilha da Lagoinha do Leste', 'Sai da vila e atravessa a mata até uma praia sem estrada. Vá de tênis, leve água e comida, traga o lixo de volta e não saia tarde.'],
+  ['Banho de mar com criança', 'O mar costuma ser calmo neste canto da ilha. Mesmo assim, confira as bandeiras dos guarda-vidas.'],
+];
+const leituras = [['a-pesca-da-tainha-no-pantano-do-sul', 'A pesca da tainha no Pântano do Sul'], ['a-vizinha-charmosa-de-pantano-do-sul', 'Lagoinha do Leste, a vizinha da praia'], ['desvendando-o-naufragio-de-pantano-do-sul', 'O naufrágio do Pântano do Sul'], ['descubra-o-pantano-do-sul', 'Descubra o Pântano do Sul']];
+---
+<Base titulo="Praia do Pântano do Sul: o que fazer antes e depois do almoço" descricao="A vila de pescadores no sul de Florianópolis: caminhada na areia, barcos, trilha da Lagoinha do Leste e a temporada da tainha.">
+  <section class="titulo dentro"><h1>A praia do Pântano do Sul</h1><p>A 30 km do centro de Florianópolis, a vila está entre as últimas colônias de pescadores descendentes de açorianos que ainda guardam os costumes da ilha. O restaurante fica na areia, no canto da praia.</p></section>
+  <section class="secao dentro">
+    <div class="lista"><h2>Para fazer por aqui</h2><ul>{passeios.map(([n, d]) => <li><b>{n}</b><span>{d}</span></li>)}</ul></div>
+    <div class="fotos n1"><Image src={fachada} alt="O restaurante na areia da praia do Pântano do Sul" widths={[480, 960]} sizes="(max-width: 700px) 100vw, 560px" /></div>
+  </section>
+  <section class="secao dentro vira">
+    <div class="lista"><h2>No inverno, a tainha</h2><p class="solto">Nos meses frios a vila inteira espera o cardume. A pesca é feita da praia, com rede e muita gente puxando junto. Dona Zenaide foi a única mulher pescadora de tainha do Pântano do Sul.</p><a class="seta" href="/historia">Conheça a história dela</a></div>
+    <div class="fotos n1"><Image src={historia} alt="Pintura na parede externa: um pescador, um cachorro de quepe e a Capitã no barco" widths={[400, 750]} sizes="(max-width: 700px) 100vw, 480px" /></div>
+  </section>
+  <section class="dentro duvidas"><h2>Leia no blog</h2><ul class="links">{leituras.map(([u, t]) => <li><a href={`${blog}/${u}`}>{t}</a></li>)}<li><a href={blog}>Todas as histórias</a></li></ul></section>
+  <section class="chama"><div class="dentro"><h2>Venha para o almoço</h2><p>{casa.rua}. Todos os dias, das 10h às 23h.</p><a class="botao" href="/reservas">Reservar mesa</a></div></section>
+</Base>

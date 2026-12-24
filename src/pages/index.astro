@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import { casa } from '../casa';
+import fachada from '../fotos/fachada.jpg';
+import grelhado from '../fotos/camarao-grelhado.jpg';
+import mural from '../fotos/mural-capita.jpg';
+import moqueca from '../fotos/moqueca.jpg';
+import ostras from '../fotos/ostras-gratinadas.jpg';
+import peixe from '../fotos/peixe-pedacinho.jpg';
+import pasteis from '../fotos/pasteis.jpg';
+import caipirinha from '../fotos/caipirinha.jpg';
+import Base from '../layouts/Base.astro';
+---
+<Base ceu titulo="Pedacinho do Céu, restaurante de frutos do mar no Pântano do Sul" descricao="Peixe, camarão e ostras de frente para o mar no Pântano do Sul, em Florianópolis. Há mais de 30 anos com a Capitã Zenaide.">
+  <section class="capa">
+    <Image src={fachada} alt="O restaurante na areia da praia do Pântano do Sul, com o deque de madeira e cadeiras amarelas" widths={[640, 960, 1290]} sizes="(max-width: 700px) 700px, 100vw" loading="eager" fetchpriority="high" quality={82} />
+    <div class="dentro"><h1>O melhor lugar do Pântano do Sul</h1></div>
+  </section>
+  <section class="faixa">
+    <div class="dentro">
+      <p><b>Pé na areia</b>{casa.rua}, no canto da praia</p>
+      <p><b id="agora">Todos os dias</b>das 10h às 23h</p>
+      <p class="acoes"><a class="botao" href="/reservas">Reservar mesa</a><a class="botao vazado" href={casa.cardapio}>Cardápio com preços</a></p>
+    </div>
+  </section>
+
+  <section class="dentro mesa">
+    <div class="texto"><h2>Do barco para a mesa</h2>
+      <p>O Pântano do Sul está entre as últimas colônias de pescadores descendentes de açorianos que ainda guardam os costumes da ilha. Os barcos chegam durante todo o dia com peixe, camarão, lula e marisco.</p>
+      <p>Os pratos da casa servem duas pessoas, quase todos com arroz, feijão e pirão de peixe.</p>
+      <a class="seta" href="/cardapio">Conheça os pratos</a></div>
+    <figure class="f1"><Image src={grelhado} alt="Camarões grelhados com laranja e limão" widths={[480, 964]} sizes="(max-width: 700px) 100vw, 560px" /><figcaption>Camarão grelhado</figcaption></figure>
+    <figure class="f2"><Image src={ostras} alt="Prato de ostras gratinadas" widths={[340, 675]} sizes="(max-width: 700px) 50vw, 340px" /><figcaption>Ostra gratinada</figcaption></figure>
+    <figure class="f3"><Image src={moqueca} alt="Moqueca com pimentão e coentro" widths={[450, 900]} sizes="(max-width: 700px) 100vw, 480px" /><figcaption>Moqueca</figcaption></figure>
+    <figure class="f4"><Image src={pasteis} alt="Pastéis fritos com limão e molho" widths={[340, 680]} sizes="(max-width: 700px) 50vw, 340px" /><figcaption>Pastel</figcaption></figure>
+  </section>
+
+  <section class="capita">
+    <Image src={mural} alt="Mural da Capitã Zenaide pintado na parede do restaurante, de quepe e com os polegares para cima" widths={[800, 1600]} sizes="100vw" />
+    <div class="dentro"><div class="cartela"><h2>Quem manda no navio é a Capitã Zenaide</h2>
+      <p>Mãe solo de oito filhos, Dona Zenaide armou um quiosque de frente para o mar há mais de 30 anos. Aprendeu a cozinhar com a mãe e a pescar com o pai, e foi a única mulher pescadora de tainha do Pântano do Sul.</p>
+      <a class="seta" href="/historia">Leia a história inteira</a></div></div>
+  </section>
+
+  <section class="dentro tarde">
+    <Image src={caipirinha} alt="Caipirinha com uma rodela de fruta em frente ao mar no pôr do sol" widths={[400, 675]} sizes="(max-width: 700px) 100vw, 420px" />
+    <div><h2>Fique até o sol baixar</h2><p>A praia é comprida e larga, boa para caminhar, e o mar calmo é a alegria das crianças. Depois do almoço, a caipirinha chega na mesa.</p>
+      <Image class="menor" src={peixe} alt="Peixe na chapa servido na mesa do restaurante" widths={[300, 600]} sizes="300px" /></div>
+  </section>
+
+  <section class="dentro servico">
+    <h2>Bom saber</h2>
+    <dl>
+      <div><dt>Para dois</dt><dd>Os pratos da casa servem duas pessoas. O individual sai por 60% do valor.</dd></div>
+      <div><dt>Com criança</dt><dd>Tem prato kids e a areia fica logo em frente à mesa.</dd></div>
+      <div><dt>Sem frutos do mar</dt><dd>Frango à milanesa, strogonoff de frango, salada da casa, fritas e mandioca.</dd></div>
+      <div><dt>Antes ou depois</dt><dd>Caminhada, barcos e a trilha da Lagoinha do Leste. <a href="/praia">O que fazer na praia</a></dd></div>
+      <div><dt>Em grupo</dt><dd>Aniversário e família grande pedem aviso antes. <a href="/grupos">Quanto pedir e o que avisar</a></dd></div>
+      <div><dt>Palavras novas</dt><dd>Pirão, casquinha de siri, tainha. <a href="/cozinha">A cozinha da ilha explicada</a></dd></div>
+    </dl>
+  </section>
+
+  <section class="dentro duvidas"><h2>Antes de sair de casa</h2><div>
+    <details><summary>Preciso reservar?</summary><p>Não é obrigatório. No verão, nos fins de semana e em grupo, vale garantir a mesa antes.</p></details>
+    <details><summary>Como chego de carro?</summary><p>Siga para o sul da ilha pela SC-405 e pela SC-406, passando pelo Campeche, Morro das Pedras e Armação, até o fim da estrada. São 30 km do centro. No verão, saia cedo. <a href="/contato">Mapa e ônibus</a></p></details>
+    <details><summary>E se chover?</summary><p>Em dia de chuva forte ou feriado, ligue antes: <a href={`tel:${casa.tel}`}>{casa.telefone}</a>.</p></details>
+    <details><summary>Onde vejo os preços?</summary><p>No <a href={casa.cardapio}>cardápio digital</a>, o mesmo do QR Code da mesa. Ele mostra também o que acabou no dia.</p></details>
+  </div></section>
+
+  <section class="dentro duvidas"><h2>Histórias da vila</h2><ul class="links">
+    <li><a href={`${casa.blog}/a-pesca-da-tainha-no-pantano-do-sul`}>A pesca da tainha no Pântano do Sul</a></li>
+    <li><a href={`${casa.blog}/a-historia-da-reconstrucao`}>A reconstrução depois do incêndio</a></li>
+    <li><a href={`${casa.blog}/desvendando-o-naufragio-de-pantano-do-sul`}>O naufrágio do Pântano do Sul</a></li>
+    <li><a href={casa.blog}>Todas no blog do restaurante</a></li>
+  </ul></section>
+
+  <section class="chama"><div class="dentro"><h2>Guarde sua mesa</h2><p>Escolha o dia e a hora. Veja os horários com lugar e a equipe confirma.</p><a class="botao" href="/reservas">Reservar mesa</a></div></section>
+  <script>
+    // Aberto agora? Conta a hora de Florianópolis, não a do aparelho.
+    const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
+    document.getElementById('agora')!.textContent = h >= 10 && h < 23 ? 'Aberto agora' : 'Abre às 10h';
+  </script>
+</Base>

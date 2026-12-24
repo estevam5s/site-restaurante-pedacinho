@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import { casa } from '../casa';
+import camarao from '../fotos/camarao-grelhado.jpg';
+import caipirinha from '../fotos/caipirinha.jpg';
+import mariscos from '../fotos/mariscos-vinagrete.jpg';
+import moqueca from '../fotos/moqueca.jpg';
+import ostras from '../fotos/ostras-gratinadas.jpg';
+import peixe from '../fotos/peixe-grelhado.jpg';
+import petiscos from '../fotos/petiscos-variados.jpg';
+import doce from '../fotos/petit-gateau.jpg';
+import Base from '../layouts/Base.astro';
+const secoes = [
+  { id: 'casa', nome: 'Pratos da casa', nota: 'Servem duas pessoas. O prato individual sai por 60% do valor.', fotos: [[moqueca, 'Moqueca'], [peixe, 'Peixe grelhado com limão e laranja']],
+    itens: [['Peixe na brasa ou na chapa', 'Arroz, feijão e pirão de peixe'], ['Moqueca de garoupa', 'Arroz, fritas e pirão de peixe'], ['Risoto de camarão', 'Fritas e pirão de peixe'], ['Lula recheada da Capitã', 'Arroz, feijão e pirão de peixe'], ['Camarão à grega', 'Três espetinhos de camarão com queijo, arroz à grega e fritas'], ['Camarão com abóbora', 'Arroz e pirão de peixe'], ['Linguado ao molho de camarão', 'Arroz, feijão e pirão de peixe'], ['Sequência de camarão', 'Isca de peixe, camarão de três jeitos, casquinha e bolinho de siri, bolinho de peixe e meio almoço de filé ao molho de camarão'], ['Camarão com catupiry', 'Arroz e fritas'], ['Strogonoff de camarão ou de frango', 'Arroz e batata palha'], ['Frango à milanesa', 'Arroz, feijão e fritas'], ['Salada da casa', 'Alface, rúcula, beterraba, tomate, palmito, uva-passa, cenoura, milho e azeitona'], ['Prato kids', 'Peito de frango, arroz, feijão, cenoura e tomate'], ['PF do Pescador', 'Peixe ou frango, arroz, feijão, salada e pirão']] },
+  { id: 'petiscos', nome: 'Petiscos', nota: 'Para dividir no deque.', fotos: [[petiscos, 'Petiscos variados com laranja'], [ostras, 'Ostras gratinadas'], [mariscos, 'Mariscos ao vinagrete']],
+    itens: [['Petiscos da Capitã', 'Camarão à milanesa, lula à dorê, bolinho de bacalhau, isca de peixe, casquinha de siri e fritas'], ['Ostra in natura ou gratinada', 'Doze unidades'], ['Camarão alho e óleo, ao bafo ou à milanesa', 'Porção'], ['Pastéis', 'Camarão, camarão com queijo, siri, cação, palmito e queijo'], ['Isca de peixe ou filé de espada', 'Porção'], ['Lula à dorê', 'Porção'], ['Frango à passarinho, fritas ou mandioca', 'Porção'], ['Casquinha e bolinho de siri', ''], ['Caldinho de feijão ou de peixe', '']] },
+  { id: 'beber', nome: 'Para beber', nota: '', fotos: [[caipirinha, 'Caipirinha ao pôr do sol']], itens: [['Caipiras', 'Cachaça, vodca ou vinho, com limão ou fruta'], ['Cervejas', 'Garrafa, lata, long neck e sem álcool'], ['Sucos', 'Natural, de polpa ou com duas frutas'], ['Vinhos e espumantes', 'Consulte o garçom']] },
+  { id: 'doces', nome: 'Sobremesas', nota: '', fotos: [[doce, 'Petit gâteau com sorvete']], itens: [['Petit gâteau', ''], ['Picolé Ypy', ''], ['Café espresso', '']] },
+] as const;
+---
+<Base titulo="Cardápio do Pedacinho do Céu: peixe, camarão e ostras" descricao="Os pratos da casa, os petiscos e as bebidas do Pedacinho do Céu, no Pântano do Sul. Preços sempre em dia no cardápio digital.">
+  <section class="titulo dentro"><h1>Cardápio</h1><p>Aqui está o que a cozinha faz. Os preços e o que acabou no dia ficam no cardápio digital, o mesmo do QR Code da mesa.</p><p class="acoes"><a class="botao" href={casa.cardapio}>Ver preços de hoje</a></p><nav class="pulos" aria-label="Seções do cardápio">{secoes.map((s) => <a href={`#${s.id}`}>{s.nome}</a>)}</nav></section>
+  {secoes.map((s, k) => (
+    <section class:list={['secao dentro', { vira: k % 2 }]} id={s.id}>
+      <div class="lista"><h2>{s.nome}</h2>{s.nota && <p class="nota">{s.nota}</p>}<ul>{s.itens.map(([n, d]) => <li><b>{n}</b>{d && <span>{d}</span>}</li>)}</ul></div>
+      <div class:list={['fotos', `n${s.fotos.length}`]}>{s.fotos.map(([f, a]) => <Image src={f} alt={a} widths={[340, 675]} sizes="(max-width: 700px) 100vw, 480px" />)}</div>
+    </section>))}
+  <section class="chama"><div class="dentro"><h2>Alergia ou intolerância?</h2><p>Avise quem atender sua mesa antes de pedir. A taxa de serviço é de 10%.</p><a class="botao" href="/reservas">Reservar mesa</a></div></section>
+</Base>

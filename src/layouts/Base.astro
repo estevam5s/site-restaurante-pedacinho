@@ -1,0 +1,65 @@
+---
+import '@fontsource/lilita-one';
+import '@fontsource-variable/figtree';
+import '../estilo.css';
+import { casa } from '../casa';
+interface Props { titulo: string; descricao: string; ceu?: boolean; extra?: object }
+const { titulo, descricao, ceu = false, extra } = Astro.props;
+const rota = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$|\/$/, '') || '/';
+const url = new URL(rota, Astro.site).href;
+const menu = [['/cardapio', 'Cardápio'], ['/historia', 'Nossa história'], ['/praia', 'A praia'], ['/reservas', 'Reservas'], ['/contato', 'Como chegar']];
+const dados = {
+  '@context': 'https://schema.org', '@type': 'Restaurant', name: casa.nome, url: Astro.site!.href, telephone: casa.tel, email: casa.email,
+  image: new URL('/compartilhar.jpg', Astro.site).href, servesCuisine: ['Frutos do mar', 'Culinária açoriana'], hasMenu: casa.cardapio, acceptsReservations: true,
+  address: { '@type': 'PostalAddress', streetAddress: casa.rua, addressLocality: 'Florianópolis', addressRegion: 'SC', addressCountry: 'BR' },
+  priceRange: '$$', currenciesAccepted: 'BRL', hasMap: casa.mapa,
+  openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: casa.abre, closes: casa.fecha },
+  potentialAction: { '@type': 'ReserveAction', target: new URL('/reservas', Astro.site).href }, sameAs: [casa.instagram, casa.facebook],
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/icone.png" />
+    <link rel="apple-touch-icon" href="/icone.png" />
+    <meta name="theme-color" content={ceu ? '#3a82e2' : '#142c66'} />
+    <meta property="og:type" content="website" /><meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={titulo} /><meta property="og:description" content={descricao} /><meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/compartilhar.jpg', Astro.site).href} /><meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(dados)} is:inline />
+    {extra && <script type="application/ld+json" set:html={JSON.stringify(extra)} is:inline />}
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+    <header class:list={['topo', { ceu }]}>
+      <a class="logo" href="/" aria-label="Pedacinho do Céu, início"><img src="/logo.webp" alt="" width="480" height="381" /></a>
+      <button class="abre" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" aria-label="Principal">
+        {menu.map(([h, n]) => <a href={h} aria-current={rota === h ? 'page' : undefined}>{n}</a>)}
+        <a class="fone" href={`tel:${casa.tel}`}>{casa.telefone}</a>
+      </nav>
+    </header>
+    <main id="conteudo"><slot /></main>
+    <footer>
+      <div class="dentro pe">
+        <img src="/logo.webp" alt="Logo do Pedacinho do Céu" width="480" height="381" loading="lazy" />
+        <address>{casa.rua}<br />{casa.bairro}<br /><a href={casa.mapa}>Abrir no mapa</a></address>
+        <p>Todos os dias, das 10h às 23h.<br />Em feriado ou dia de chuva forte, ligue antes.<br /><a href={`tel:${casa.tel}`}>{casa.telefone}</a></p>
+        <p><a href={casa.instagram}>Instagram</a><br /><a href={casa.facebook}>Facebook</a><br /><a href={`mailto:${casa.email}`}>{casa.email}</a></p>
+        <p class="rodape">{menu.map(([h, n]) => <a href={h}>{n}</a>)}<a href="/grupos">Grupos</a><a href="/cozinha">Cozinha da ilha</a><a href={casa.cardapio}>Cardápio digital</a><a href={casa.blog}>Blog</a><a href="/privacidade">Privacidade</a></p>
+      </div>
+    </footer>
+    <script>
+      const b = document.querySelector<HTMLButtonElement>('.abre')!, n = document.getElementById('menu')!;
+      const poe = (v: boolean) => { b.setAttribute('aria-expanded', String(v)); n.classList.toggle('aberto', v); b.textContent = v ? 'Fechar' : 'Menu'; };
+      b.addEventListener('click', () => poe(b.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('click', (e) => { if (n.classList.contains('aberto') && !(e.target as Element).closest('.topo')) poe(false); });
+      addEventListener('keydown', (e) => { if (e.key === 'Escape' && n.classList.contains('aberto')) { poe(false); b.focus(); } });
+    </script>
+  </body>
+</html>

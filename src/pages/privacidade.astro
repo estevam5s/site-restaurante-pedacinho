@@ -1,0 +1,16 @@
+---
+import { casa } from '../casa';
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Política de privacidade | Pedacinho do Céu" descricao="Que dados o site do Pedacinho do Céu guarda quando você reserva uma mesa, por quanto tempo e como pedir para apagar.">
+  <section class="titulo dentro"><h1>Privacidade</h1><p>O site não usa cookies nem ferramentas de propaganda. Só guardamos o que você escreve ao reservar.</p></section>
+  <article class="conta politica">
+    <h2>O que guardamos</h2><p>Nome, telefone, e-mail (se você informar), dia, hora, número de pessoas e o pedido que você escrever. Se contar uma alergia, ela fica só nessa reserva, para a cozinha saber.</p>
+    <h2>Para quê</h2><p>Para segurar a mesa, confirmar com você e avisar se algo mudar. Não mandamos propaganda e não vendemos nem trocamos esses dados.</p>
+    <h2>Quem vê</h2><p>A equipe de gestão do restaurante, no nosso sistema interno. A hospedagem, o banco de dados e o envio de e-mail são feitos por empresas contratadas, que só processam os dados para isso.</p>
+    <h2>Por quanto tempo</h2><p>Até um ano depois da visita. Depois, nome, telefone, e-mail e observações são apagados sozinhos, e sobra só o número de pessoas para as nossas contas.</p>
+    <h2>Seus direitos</h2><p>Você pode ver, corrigir ou apagar seus dados quando quiser, como garante a Lei Geral de Proteção de Dados. Escreva para <a href={`mailto:${casa.email}`}>{casa.email}</a> ou ligue para <a href={`tel:${casa.tel}`}>{casa.telefone}</a>. Para cancelar uma reserva, use o código em <a href="/reservas">Reservar mesa</a>.</p>
+    <h2>Segurança</h2><p>Para evitar abuso, transformamos o endereço de internet de quem reserva em um código que muda todo dia. O endereço em si não entra na reserva.</p>
+    <p class="nota">Atualizada em 23 de dezembro de 2026.</p>
+  </article>
+</Base>

@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import historia from '../fotos/mural-historia.jpg';
+import mural from '../fotos/mural-capita.jpg';
+import zenaide from '../fotos/zenaide.jpg';
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="A história da Capitã Zenaide e do Pedacinho do Céu" descricao="De um quiosque na areia a um dos restaurantes mais conhecidos do sul da ilha: a história de Dona Zenaide, pescadora de tainha e mãe de oito filhos.">
+  <section class="abre-hist"><div class="dentro"><div><h1>Uma barraca de quitutes que virou navio</h1><p>A história de Dona Zenaide, mãe solo de oito filhos e única mulher pescadora de tainha do Pântano do Sul.</p></div>
+    <Image src={zenaide} alt="Dona Zenaide de perfil, com o quepe branco de capitã" widths={[460, 820, 1025]} sizes="(max-width: 700px) 80vw, 460px" loading="eager" quality={85} /></div></section>
+  <article class="conta">
+    <h2>O quiosque</h2>
+    <p>Há mais de 30 anos, com oito filhos pequenos para educar, Dona Zenaide armou um quiosque de frente para o mar, no canto mais belo da praia, e começou a vender seus quitutes para sustentar a família.</p>
+    <p>Da mãe ela aprendeu a cozinha tradicional da ilha. Do pai herdou a arte de pescar.</p>
+    <h2>O nome</h2>
+    <p>Numa manhã, sentada à beira da praia, ela olhava o mar verde turquesa e o céu de um azul profundo. Foi dali que saiu o nome: não era mais a barraca de quitutes, era o seu <strong>Pedacinho do Céu</strong>, um pequeno restaurante com o peixe pescado ali mesmo, logo em frente.</p>
+    <figure><Image src={mural} alt="Mural da Capitã pintado na parede de tijolos" widths={[700, 1400]} sizes="(max-width: 900px) 100vw, 860px" /><figcaption>O mural dentro do restaurante, com um barco e uma tainha.</figcaption></figure>
+    <h2>A Capitã</h2>
+    <p>O restaurante virou o navio dessa Capitã, como ela é conhecida. É de lá que comanda os pratos e recebe os clientes em pessoa, contando velhas histórias e recitando poemas.</p>
+    <h2>O incêndio</h2>
+    <p>Em 2017, um incêndio levou ao chão toda a estrutura. Sobrou parte do quepe de Capitã e muita história para contar. Dona Zenaide não se deu por vencida.</p>
+    <p>Com a ajuda da comunidade, de amigos, clientes, familiares e até de desconhecidos, o Pedacinho do Céu foi todo reconstruído.</p>
+    <figure class="alta"><Image src={historia} alt="Pintura na parede externa: um pescador, um cachorro de quepe e a Capitã no barco" widths={[400, 750]} sizes="(max-width: 700px) 100vw, 420px" /></figure>
+    <p class="fim">Esse é um pouquinho da nossa história. Agora você faz parte dela.</p>
+    <a class="botao" href="/reservas">Venha conhecer</a>
+  </article>
+</Base>
