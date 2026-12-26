@@ -1,0 +1,18 @@
+---
+import { casa } from '../casa';
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Termos de uso | Pedacinho do Céu" descricao="Regras para usar o site e pedir uma mesa no Pedacinho do Céu, no Pântano do Sul.">
+  <section class="titulo dentro"><h1>Termos de uso</h1><p>O que vale quando você usa este site e pede uma mesa.</p></section>
+  <article class="conta politica">
+    <h2>Quem somos</h2><p>Este é o site do {casa.nome}, em {casa.rua}, {casa.bairro}. Fale com a gente pelo <a href={`tel:${casa.tel}`}>{casa.telefone}</a> ou por <a href={`mailto:${casa.email}`}>{casa.email}</a>.</p>
+    <h2>Reservas</h2><p>O pedido pelo site não garante a mesa. Ela fica garantida quando a equipe confirmar. Reservar é grátis e você pode cancelar quando quiser, com o código, em <a href="/reservas">Reservar mesa</a>. Mesa de frente para o mar depende do movimento do dia.</p>
+    <h2>Preços e cardápio</h2><p>Os preços que valem são os do <a href={casa.cardapio}>cardápio digital</a> e os do restaurante. O site não vende nada nem recebe pagamento, então não há assinatura, cobrança nem reembolso por aqui. O que você consome é pago no restaurante.</p>
+    <h2>Crianças</h2><p>Crianças são bem-vindas à mesa. A reserva deve ser feita por uma pessoa adulta. Não peça nem mande dados de criança: o número de pessoas basta.</p>
+    <h2>O que não pode</h2><p>Fazer reserva falsa, mandar pedidos em massa, tentar derrubar o site ou procurar falhas sem combinar antes. Se achou uma falha, avise por <a href={`mailto:${casa.email}`}>{casa.email}</a>.</p>
+    <h2>Textos, fotos e marca</h2><p>São do restaurante. Pode compartilhar o endereço das páginas à vontade. Para usar fotos ou textos em outro lugar, peça antes. O site usa fontes e bibliotecas de código aberto, cada uma com a licença dela.</p>
+    <h2>Acesso</h2><p>As páginas funcionam pelo teclado, com Tab, Enter e Esc. Se algo não funcionar com o seu leitor de tela, avise que a gente corrige.</p>
+    <h2>Lei e foro</h2><p>Vale a lei brasileira, com o Código de Defesa do Consumidor. O foro é o de Florianópolis, sem tirar de você o direito de usar o da sua cidade.</p>
+    <p class="nota">Atualizada em 26 de dezembro de 2026. Veja também: <a href="/privacidade">Privacidade</a>, <a href="/termos">Termos de uso</a>, <a href="/cookies">Cookies</a>, <a href="/tratamento-de-dados">Tratamento de dados</a> e <a href="/retencao">Retenção e descarte</a>.</p>
+  </article>
+</Base>

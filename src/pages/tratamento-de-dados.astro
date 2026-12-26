@@ -1,0 +1,16 @@
+---
+import { casa } from '../casa';
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Acordo de tratamento de dados (operador) | Pedacinho do Céu" descricao="Quem decide e quem cuida dos dados das reservas do Pedacinho do Céu, e as regras que valem.">
+  <section class="titulo dentro"><h1>Tratamento de dados</h1><p>Acordo entre o restaurante e quem cuida do sistema, como pede a LGPD.</p></section>
+  <article class="conta politica">
+    <h2>Papéis</h2><p>O {casa.nome} é o controlador: decide quais dados pede e para quê. Estevam Souza, desenvolvedor, pessoa física, é o operador: mantém o site e o sistema de reservas e trata os dados só para isso, seguindo as instruções do restaurante (LGPD, art. 39).</p>
+    <h2>Quais dados</h2><p>Os que você escreve ao reservar: nome, telefone, e-mail opcional, dia, hora, número de pessoas e observações. Nada de documento nem de cartão.</p>
+    <h2>Obrigações do operador</h2><p>Usar os dados só para as reservas, manter sigilo, dar acesso só a quem precisa, proteger o sistema, avisar o restaurante em até 48 horas depois de confirmar um incidente e ajudar a responder os pedidos de quem reservou.</p>
+    <h2>Empresas contratadas</h2><p>Vercel, Estados Unidos: hospeda o site e recebe os pedidos. Supabase, Estados Unidos: banco de dados do sistema de reservas. O e-mail de resposta sai por um serviço de envio. Parte delas fica fora do Brasil, e a transferência segue os contratos de tratamento de dados que cada uma oferece (LGPD, arts. 33 a 36).</p>
+    <h2>Inteligência artificial e venda</h2><p>Os dados das reservas não treinam inteligência artificial, não são vendidos e não vão para propaganda.</p>
+    <h2>Fim do serviço</h2><p>Se o serviço acabar, os dados são devolvidos ao restaurante ou apagados em até 30 dias, salvo o que a lei mandar guardar.</p>
+    <p class="nota">Atualizada em 26 de dezembro de 2026. Veja também: <a href="/privacidade">Privacidade</a>, <a href="/termos">Termos de uso</a>, <a href="/cookies">Cookies</a>, <a href="/tratamento-de-dados">Tratamento de dados</a> e <a href="/retencao">Retenção e descarte</a>.</p>
+  </article>
+</Base>

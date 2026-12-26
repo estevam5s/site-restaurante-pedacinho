@@ -4,8 +4,8 @@ import '@fontsource-variable/figtree';
 import '../estilo.css';
 import { casa } from '../casa';
 import { paginas } from '../guia';
-interface Props { titulo: string; descricao: string; ceu?: boolean; extra?: object }
-const { titulo, descricao, ceu = false, extra } = Astro.props;
+interface Props { titulo: string; descricao: string; ceu?: boolean; extra?: object; semIndice?: boolean }
+const { titulo, descricao, ceu = false, extra, semIndice = false } = Astro.props;
 const rota = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$|\/$/, '') || '/';
 const url = new URL(rota, Astro.site).href;
 const menu = [['/cardapio', 'Cardápio'], ['/historia', 'Nossa história'], ['/praia', 'A praia'], ['/guia', 'Guia'], ['/reservas', 'Reservas'], ['/contato', 'Como chegar']];
@@ -25,13 +25,13 @@ const dados = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
-    <link rel="canonical" href={url} />
+    {semIndice ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
     <link rel="icon" href="/icone.png" />
     <link rel="apple-touch-icon" href="/icone.png" />
     <meta name="theme-color" content={ceu ? '#3a82e2' : '#142c66'} />
     <meta property="og:type" content="website" /><meta property="og:locale" content="pt_BR" />
     <meta property="og:title" content={titulo} /><meta property="og:description" content={descricao} /><meta property="og:url" content={url} />
-    <meta property="og:image" content={new URL('/compartilhar.jpg', Astro.site).href} /><meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content={new URL('/compartilhar.jpg', Astro.site).href} /><meta property="og:site_name" content="Pedacinho do Céu" /><meta property="og:image:alt" content="Pedacinho do Céu, no Pântano do Sul" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={titulo} /><meta name="twitter:description" content={descricao} />
     <script type="application/ld+json" set:html={JSON.stringify(dados)} is:inline />
     {extra && <script type="application/ld+json" set:html={JSON.stringify(extra)} is:inline />}
   </head>
@@ -52,7 +52,7 @@ const dados = {
         <address>{casa.rua}<br />{casa.bairro}<br /><a href={casa.mapa}>Abrir no mapa</a></address>
         <p>Todos os dias, das 10h às 23h.<br />Em feriado ou dia de chuva forte, ligue antes.<br /><a href={`tel:${casa.tel}`}>{casa.telefone}</a></p>
         <p><a href={casa.instagram}>Instagram</a><br /><a href={casa.facebook}>Facebook</a><br /><a href={`mailto:${casa.email}`}>{casa.email}</a></p>
-        <p class="rodape">{menu.map(([h, n]) => <a href={h}>{n}</a>)}<a href="/grupos">Grupos</a><a href="/cozinha">Cozinha da ilha</a>{paginas.map((p) => <a href={`/${p.rota}`}>{p.nome}</a>)}<a href={casa.cardapio}>Cardápio digital</a><a href={casa.blog}>Blog</a><a href="/privacidade">Privacidade</a></p>
+        <p class="rodape">{menu.map(([h, n]) => <a href={h}>{n}</a>)}<a href="/grupos">Grupos</a><a href="/cozinha">Cozinha da ilha</a>{paginas.map((p) => <a href={`/${p.rota}`}>{p.nome}</a>)}<a href={casa.cardapio}>Cardápio digital</a><a href={casa.blog}>Blog</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos de uso</a><a href="/cookies">Cookies</a><a href="/tratamento-de-dados">Tratamento de dados</a><a href="/retencao">Retenção e descarte</a></p>
       </div>
     </footer>
     <script>

@@ -1,4 +1,11 @@
 ---
+import { casa } from '../casa';
 import Base from '../layouts/Base.astro';
+const ir = [['/cardapio', 'Cardápio'], ['/reservas', 'Reservar mesa'], ['/contato', 'Como chegar'], ['/guia', 'Guia do Pântano do Sul'], ['/historia', 'Nossa história'], ['/praia', 'A praia']];
 ---
-<Base titulo="Página não encontrada | Pedacinho do Céu" descricao="Esta página não existe."><section class="dentro titulo"><h1>Essa página o mar levou</h1><p>O endereço não existe ou mudou.</p><a class="botao" href="/">Voltar ao início</a></section></Base>
+<Base titulo="Página não encontrada | Pedacinho do Céu" descricao="Este endereço não existe no site do Pedacinho do Céu. Veja o cardápio, reserve uma mesa ou descubra como chegar." semIndice>
+  <section class="dentro titulo"><h1>Essa página o mar levou</h1><p>O endereço não existe ou mudou. Talvez você queira uma destas:</p>
+    <p class="pulos">{ir.map(([h, n]) => <a href={h}>{n}</a>)}</p>
+    <a class="botao" href="/">Voltar ao início</a>
+    <p class="nota">Não achou? Ligue para <a href={`tel:${casa.tel}`}>{casa.telefone}</a>.</p></section>
+</Base>

@@ -1,0 +1,14 @@
+---
+import { casa } from '../casa';
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Política de retenção e descarte de dados | Pedacinho do Céu" descricao="Por quanto tempo o Pedacinho do Céu guarda os dados da sua reserva e como eles são apagados.">
+  <section class="titulo dentro"><h1>Retenção e descarte</h1><p>Por quanto tempo cada dado fica e como some.</p></section>
+  <article class="conta politica">
+    <h2>Reservas</h2><p>Nome, telefone, e-mail e observações ficam até um ano depois da visita. Depois são apagados sozinhos, e sobra só o número de pessoas para as nossas contas.</p>
+    <h2>Endereço de internet</h2><p>Vira um código que muda todo dia, usado só para barrar abuso. O endereço em si não entra na reserva. O servidor guarda um registro técnico dos acessos pelo prazo da hospedagem.</p>
+    <h2>Cópias de segurança</h2><p>Um dado apagado pode continuar em uma cópia de segurança até ela ser trocada. Se a cópia for usada, a exclusão é refeita.</p>
+    <h2>Apagar antes</h2><p>Peça por <a href={`mailto:${casa.email}`}>{casa.email}</a> ou pelo <a href={`tel:${casa.tel}`}>{casa.telefone}</a>. É grátis, não precisa explicar o motivo, e a resposta sai em até 15 dias.</p>
+    <p class="nota">Atualizada em 26 de dezembro de 2026. Veja também: <a href="/privacidade">Privacidade</a>, <a href="/termos">Termos de uso</a>, <a href="/cookies">Cookies</a>, <a href="/tratamento-de-dados">Tratamento de dados</a> e <a href="/retencao">Retenção e descarte</a>.</p>
+  </article>
+</Base>
