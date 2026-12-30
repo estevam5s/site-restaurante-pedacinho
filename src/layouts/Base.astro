@@ -9,6 +9,12 @@ const { titulo, descricao, ceu = false, extra, semIndice = false } = Astro.props
 const rota = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$|\/$/, '') || '/';
 const url = new URL(rota, Astro.site).href;
 const menu = [['/cardapio', 'Cardápio'], ['/historia', 'Nossa história'], ['/praia', 'A praia'], ['/guia', 'Guia'], ['/reservas', 'Reservas'], ['/contato', 'Como chegar']];
+const nome = (r: string) => [`/${r}`, paginas.find((p) => p.rota === r)!.nome];
+const guia = [
+  ['Planejar a visita', [nome('primeira-vez'), nome('roteiro'), nome('criancas'), nome('alergias'), ['/grupos', 'Grupos e aniversários'], nome('perguntas')]],
+  ['Conhecer o lugar', [nome('lagoinha-do-leste'), nome('tainha'), nome('reconstrucao'), ['/ano', 'O ano na vila'], ['/galeria', 'Galeria de fotos']]],
+  ['Escolher na mesa', [nome('camarao'), ['/cozinha', 'Cozinha da ilha'], ['/cardapio', 'Todos os pratos']]],
+] as [string, string[][]][];
 const dados = {
   '@context': 'https://schema.org', '@type': 'Restaurant', name: casa.nome, url: Astro.site!.href, telephone: casa.tel, email: casa.email,
   image: new URL('/compartilhar.jpg', Astro.site).href, servesCuisine: ['Frutos do mar', 'Culinária açoriana'], hasMenu: casa.cardapio, acceptsReservations: true,
@@ -41,7 +47,11 @@ const dados = {
       <a class="logo" href="/" aria-label="Pedacinho do Céu, início"><img src="/logo.webp" alt="" width="480" height="381" /></a>
       <button class="abre" aria-expanded="false" aria-controls="menu">Menu</button>
       <nav id="menu" aria-label="Principal">
-        {menu.map(([h, n]) => <a href={h} aria-current={rota === h ? 'page' : undefined}>{n}</a>)}
+        {menu.map(([h, n]) => h === '/guia' ? (
+          <div class="com-sub">
+            <a href={h} aria-current={rota === h ? 'page' : undefined}>{n}</a><button type="button" class="seta-sub" aria-expanded="false" aria-controls="sub-guia" aria-label="Abrir as páginas do guia"></button>
+            <div class="sub-menu" id="sub-guia">{guia.map(([t, itens]) => <div><p>{t}</p>{itens.map(([u, m]) => <a href={u} aria-current={rota === u ? 'page' : undefined}>{m}</a>)}</div>)}</div>
+          </div>) : <a href={h} aria-current={rota === h ? 'page' : undefined}>{n}</a>)}
         <a class="fone" href={`tel:${casa.tel}`}>{casa.telefone}</a>
       </nav>
     </header>
@@ -52,13 +62,22 @@ const dados = {
         <address>{casa.rua}<br />{casa.bairro}<br /><a href={casa.mapa}>Abrir no mapa</a></address>
         <p>Todos os dias, das 10h às 23h.<br />Em feriado ou dia de chuva forte, ligue antes.<br /><a href={`tel:${casa.tel}`}>{casa.telefone}</a></p>
         <p><a href={casa.instagram}>Instagram</a><br /><a href={casa.facebook}>Facebook</a><br /><a href={`mailto:${casa.email}`}>{casa.email}</a></p>
-        <p class="rodape">{menu.map(([h, n]) => <a href={h}>{n}</a>)}<a href="/grupos">Grupos</a><a href="/cozinha">Cozinha da ilha</a>{paginas.map((p) => <a href={`/${p.rota}`}>{p.nome}</a>)}<a href={casa.cardapio}>Cardápio digital</a><a href={casa.blog}>Blog</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos de uso</a><a href="/cookies">Cookies</a><a href="/tratamento-de-dados">Tratamento de dados</a><a href="/retencao">Retenção e descarte</a></p>
+        <p class="rodape">{menu.map(([h, n]) => <a href={h}>{n}</a>)}<a href="/grupos">Grupos</a><a href="/cozinha">Cozinha da ilha</a><a href="/ano">O ano na vila</a><a href="/galeria">Galeria</a>{paginas.map((p) => <a href={`/${p.rota}`}>{p.nome}</a>)}<a href={casa.cardapio}>Cardápio digital</a><a href={casa.blog}>Blog</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos de uso</a><a href="/cookies">Cookies</a><a href="/tratamento-de-dados">Tratamento de dados</a><a href="/retencao">Retenção e descarte</a></p>
       </div>
     </footer>
     <script>
       const b = document.querySelector<HTMLButtonElement>('.abre')!, n = document.getElementById('menu')!;
       const poe = (v: boolean) => { b.setAttribute('aria-expanded', String(v)); n.classList.toggle('aberto', v); b.textContent = v ? 'Fechar' : 'Menu'; };
       b.addEventListener('click', () => poe(b.getAttribute('aria-expanded') !== 'true'));
+      const s = document.querySelector<HTMLButtonElement>('.seta-sub')!, caixa = s.parentElement!;
+      const sub = (v: boolean) => { s.setAttribute('aria-expanded', String(v)); caixa.classList.toggle('aberta', v); };
+      s.addEventListener('click', () => sub(s.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('click', (e) => { if (!caixa.contains(e.target as Node)) sub(false); });
+      addEventListener('keydown', (e) => { if (e.key === 'Escape' && caixa.classList.contains('aberta')) { sub(false); s.focus(); } });
+      // A barra acompanha a rolagem: encolhe e ganha fundo depois da foto de abertura.
+      const topo = document.querySelector('.topo')!;
+      const rolar = () => topo.classList.toggle('rolou', scrollY > 40);
+      rolar(); addEventListener('scroll', rolar, { passive: true });
       document.addEventListener('click', (e) => { if (n.classList.contains('aberto') && !(e.target as Element).closest('.topo')) poe(false); });
       addEventListener('keydown', (e) => { if (e.key === 'Escape' && n.classList.contains('aberto')) { poe(false); b.focus(); } });
     </script>

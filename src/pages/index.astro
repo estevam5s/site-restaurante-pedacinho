@@ -9,7 +9,29 @@ import ostras from '../fotos/ostras-gratinadas.jpg';
 import peixe from '../fotos/peixe-pedacinho.jpg';
 import pasteis from '../fotos/pasteis.jpg';
 import caipirinha from '../fotos/caipirinha.jpg';
+import trilha from '../fotos/mural-historia.jpg';
+import camarao from '../fotos/camarao.jpg';
+import petiscos from '../fotos/petiscos-variados.jpg';
+import zenaide from '../fotos/zenaide.jpg';
+import prato from '../fotos/prato-casa.jpg';
+import { ultimos } from '../blog';
 import Base from '../layouts/Base.astro';
+const caminhos = [
+  ['/roteiro', 'Um dia inteiro por aqui', 'Manhã na praia ou na trilha, almoço na areia e fim de tarde sem pressa.', fachada],
+  ['/lagoinha-do-leste', 'A trilha da Lagoinha do Leste', 'Sai da vila e chega a uma praia sem estrada. O que levar e a que horas voltar.', trilha],
+  ['/camarao', 'Camarão de todos os jeitos', 'Ao bafo, alho e óleo, à milanesa, à grega ou tudo na sequência.', camarao],
+  ['/grupos', 'Mesa para a turma toda', 'Quantos pratos pedir e o que avisar antes de chegar.', petiscos],
+  ['/tainha', 'O tempo da tainha', 'O olheiro, o cerco e o arrasto: a pesca que junta a vila no inverno.', zenaide],
+  ['/galeria', 'Galeria de fotos', 'A casa, os murais e o que sai da cozinha.', prato],
+] as const;
+const escolher = [
+  ['Primeira vez aqui', 'Sequência de camarão: isca de peixe, camarão de três jeitos, siri e filé ao molho de camarão no mesmo pedido.'],
+  ['Peixe sem rodeio', 'Peixe na brasa ou na chapa, com arroz, feijão e pirão.'],
+  ['Dia frio', 'Moqueca de garoupa ou caldinho de peixe.'],
+  ['Só beliscar', 'Ostra gratinada, pastel de camarão e uma caipira.'],
+  ['Almoço rápido', 'PF do Pescador: peixe ou frango, arroz, feijão, salada e pirão.'],
+];
+const posts = await ultimos(3);
 ---
 <Base ceu titulo="Pedacinho do Céu, restaurante de frutos do mar no Pântano do Sul" descricao="Peixe, camarão e ostras de frente para o mar no Pântano do Sul, em Florianópolis. Há mais de 30 anos com a Capitã Zenaide.">
   <section class="capa">
@@ -35,6 +57,18 @@ import Base from '../layouts/Base.astro';
     <figure class="f4"><Image src={pasteis} alt="Pastéis fritos com limão e molho" widths={[340, 680]} sizes="(max-width: 700px) 50vw, 340px" /><figcaption>Pastel</figcaption></figure>
   </section>
 
+  <section class="hoje"><div class="dentro">
+    <h2>Hoje no Pântano do Sul</h2>
+    <dl>
+      <div><dt>A casa</dt><dd id="h-casa">10h às 23h</dd><p id="h-casa2">Todos os dias da semana.</p></div>
+      <div><dt>Pôr do sol</dt><dd id="h-poe">Fim da tarde</dd><p id="h-poe2">Boa hora para a caipirinha no deque.</p></div>
+      <div><dt>Nascer do sol</dt><dd id="h-nasce">Cedo</dd><p>Para quem vai subir a trilha antes do calor.</p></div>
+      <div><dt>Lua</dt><dd id="h-lua">No céu</dd><p>A fase de hoje, para quem fica até a noite.</p></div>
+    </dl>
+    <figure class="dia" id="arco" hidden><svg viewBox="0 0 1160 190" role="img" aria-label="Caminho do sol no dia de hoje"><path d="M40 160 Q580 -110 1120 160" fill="none" stroke="#ffffff40" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" /><path id="feito" d="M40 160 Q580 -110 1120 160" fill="none" stroke="#ffde3b" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" /><path d="M0 160H1160" stroke="#ffffff55" stroke-width="2" /><circle id="bola" r="15" fill="#ffde3b" /><text id="t1" x="0" y="186"></text><text id="t2" x="1160" y="186" text-anchor="end"></text></svg></figure>
+    <p class="nota">Horários do sol e da lua calculados para a praia. Para vento, chuva e mar, veja a <a href="https://ciram.epagri.sc.gov.br/">previsão da Epagri/Ciram</a>.</p>
+  </div></section>
+
   <section class="capita">
     <Image src={mural} alt="Mural da Capitã Zenaide pintado na parede do restaurante, de quepe e com os polegares para cima" widths={[800, 1600]} sizes="100vw" />
     <div class="dentro"><div class="cartela"><h2>Quem manda no navio é a Capitã Zenaide</h2>
@@ -42,11 +76,27 @@ import Base from '../layouts/Base.astro';
       <a class="seta" href="/historia">Leia a história inteira</a></div></div>
   </section>
 
+  <section class="dentro tempo"><h2>Uma história em quatro tempos</h2>
+    <ol>
+      <li><b>O quiosque</b>Há mais de 30 anos, Dona Zenaide armou uma barraca de quitutes na areia para sustentar os oito filhos.</li>
+      <li><b>O nome</b>Numa manhã, olhando o mar e o céu, a barraca ganhou nome: era o seu Pedacinho do Céu.</li>
+      <li><b>O fogo, em 2017</b>Um incêndio levou toda a estrutura. Sobrou parte do quepe de Capitã.</li>
+      <li><b>A volta</b>Com ajuda da comunidade, de amigos, de clientes e da família, a casa foi reconstruída.</li>
+    </ol><a class="seta" href="/reconstrucao">Como foi a reconstrução</a>
+  </section>
+
   <section class="dentro tarde">
     <Image src={caipirinha} alt="Caipirinha com uma rodela de fruta em frente ao mar no pôr do sol" widths={[400, 675]} sizes="(max-width: 700px) 100vw, 420px" />
     <div><h2>Fique até o sol baixar</h2><p>A praia é comprida e larga, boa para caminhar, e o mar calmo é a alegria das crianças. Depois do almoço, a caipirinha chega na mesa.</p>
       <Image class="menor" src={peixe} alt="Peixe na chapa servido na mesa do restaurante" widths={[300, 600]} sizes="300px" /></div>
   </section>
+
+  <section class="escolher"><div class="dentro">
+    <div><h2>Não sabe o que pedir?</h2><p>Diga como está a fome e a gente indica por onde começar. O resto o garçom conta na mesa.</p><p class="acoes"><a class="botao" href="/cardapio">Ver todos os pratos</a></p></div>
+    <dl>{escolher.map(([n, d]) => <div><dt>{n}</dt><dd>{d}</dd></div>)}</dl>
+  </div></section>
+
+  <section class="dentro trilhos"><h2>Planeje a visita</h2><ul>{caminhos.map(([h, n, d, f]) => <li><a href={h}><Image src={f} alt="" widths={[360, 720]} sizes="(max-width: 860px) 50vw, 370px" /><b>{n}</b><span>{d}</span></a></li>)}</ul></section>
 
   <section class="dentro servico">
     <h2>Bom saber</h2>
@@ -67,17 +117,34 @@ import Base from '../layouts/Base.astro';
     <details><summary>Onde vejo os preços?</summary><p>No <a href={casa.cardapio}>cardápio digital</a>, o mesmo do QR Code da mesa. Ele mostra também o que acabou no dia.</p></details>
   </div></section>
 
-  <section class="dentro duvidas"><h2>Histórias da vila</h2><ul class="links">
-    <li><a href={`${casa.blog}/a-pesca-da-tainha-no-pantano-do-sul`}>A pesca da tainha no Pântano do Sul</a></li>
-    <li><a href={`${casa.blog}/a-historia-da-reconstrucao`}>A reconstrução depois do incêndio</a></li>
-    <li><a href={`${casa.blog}/desvendando-o-naufragio-de-pantano-do-sul`}>O naufrágio do Pântano do Sul</a></li>
-    <li><a href={casa.blog}>Todas no blog do restaurante</a></li>
-  </ul></section>
+  <section class="dentro trilhos blog-novo"><h2>Histórias da vila, no blog</h2>
+    <ul>{posts.map((p) => <li><a href={p.link}><time datetime={p.iso}>{p.data}</time><b>{p.titulo}</b><span>{p.resumo}</span></a></li>)}</ul>
+    <p class="solto"><a class="seta" href={casa.blog}>Ler tudo no blog</a></p>
+  </section>
 
   <section class="chama"><div class="dentro"><h2>Guarde sua mesa</h2><p>Escolha o dia e a hora. Veja os horários com lugar e a equipe confirma.</p><a class="botao" href="/reservas">Reservar mesa</a></div></section>
   <script>
-    // Aberto agora? Conta a hora de Florianópolis, não a do aparelho.
-    const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
-    document.getElementById('agora')!.textContent = h >= 10 && h < 23 ? 'Aberto agora' : 'Abre às 10h';
+    import { agora, hora, lua, sol } from '../sol';
+    // Tudo na hora de Florianópolis, não na do aparelho.
+    const poe = (id: string, t: string) => { document.getElementById(id)!.textContent = t; };
+    function atualiza() {
+      const a = agora(), s = sol(a.ano, a.mes, a.dia), aberto = a.min >= 600 && a.min < 1380;
+      poe('agora', aberto ? 'Aberto agora' : 'Abre às 10h');
+      poe('h-casa', aberto ? 'Aberto agora' : 'Fechado agora');
+      poe('h-casa2', aberto ? 'Até as 23h, todos os dias.' : 'Abre às 10h, todos os dias.');
+      poe('h-poe', hora(s.poe)); poe('h-nasce', hora(s.nasce)); poe('h-lua', lua(Date.now()));
+      const falta = s.poe - a.min;
+      poe('h-poe2', falta > 90 ? `Daqui a ${Math.floor(falta / 60)} horas. Boa hora para a caipirinha.` : falta > 0 ? `Daqui a ${falta} minutos. Corre!` : 'O de hoje já foi. Amanhã tem outro.');
+      const t = Math.min(1, Math.max(0, (a.min - s.nasce) / (s.poe - s.nasce))), u = 1 - t;
+      const arco = document.getElementById('arco')!; arco.hidden = false;
+      const bola = document.getElementById('bola')!, linha = document.getElementById('feito') as unknown as SVGPathElement;
+      bola.setAttribute('cx', String(u * u * 40 + 2 * u * t * 580 + t * t * 1120)); bola.setAttribute('cy', String(u * u * 160 - 2 * u * t * 110 + t * t * 160));
+      bola.style.opacity = a.min < s.nasce || a.min > s.poe ? '.35' : '1';
+      const total = linha.getTotalLength(); let i = 0; // quanto do arco já passou, pelo x da bola
+      const x = u * u * 40 + 2 * u * t * 580 + t * t * 1120; while (i < 100 && linha.getPointAtLength((total * i) / 100).x < x) i++;
+      linha.setAttribute('stroke-dasharray', `${i} 100`);
+      poe('t1', `Nasce ${hora(s.nasce)}`); poe('t2', `Põe ${hora(s.poe)}`);
+    }
+    atualiza(); setInterval(atualiza, 60000);
   </script>
 </Base>

@@ -1,0 +1,21 @@
+---
+import { getImage, Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { fotos } from '../guia';
+const grandes = await Promise.all(fotos.map(([src]) => getImage({ src, width: Math.min(1600, src.width), quality: 82 })));
+---
+<Base titulo="Galeria de fotos do Pedacinho do Céu" descricao="A casa na areia, os murais da Capitã Zenaide e os pratos que saem da cozinha do Pedacinho do Céu, no Pântano do Sul.">
+  <section class="titulo dentro"><h1>A casa em fotos</h1><p>A areia, os murais e a mesa. Toque em uma foto para ver maior.</p></section>
+  <section class="galeria dentro">{fotos.map(([f, a], i) => <button type="button" data-foto={grandes[i].src} data-l={grandes[i].attributes.width} data-a={grandes[i].attributes.height}><Image src={f} alt={a} widths={[340, 680]} sizes="(max-width: 860px) 50vw, 376px" loading={i < 4 ? 'eager' : 'lazy'} /><span>{a}</span></button>)}</section>
+  <dialog class="lupa" aria-label="Foto ampliada"><img alt="" /><p></p><div><button class="botao" type="button" data-v="-1">Anterior</button><button class="botao" type="button" data-v="0">Fechar</button><button class="botao" type="button" data-v="1">Próxima</button></div></dialog>
+  <section class="chama"><div class="dentro"><h2>Melhor ao vivo</h2><p>Todos os dias, das 10h às 23h, no canto da praia.</p><a class="botao" href="/reservas">Reservar mesa</a></div></section>
+  <script>
+    const b = [...document.querySelectorAll<HTMLButtonElement>('.galeria button')], d = document.querySelector<HTMLDialogElement>('.lupa')!, img = d.querySelector('img')!, p = d.querySelector('p')!;
+    let i = 0;
+    const mostra = (n: number) => { i = (n + b.length) % b.length; const x = b[i].dataset; img.width = Number(x.l); img.height = Number(x.a); img.src = x.foto!; img.alt = p.textContent = b[i].querySelector('span')!.textContent!; };
+    b.forEach((x, n) => x.addEventListener('click', () => { mostra(n); d.showModal(); }));
+    d.addEventListener('click', (e) => { const v = (e.target as HTMLElement).dataset?.v; if (v === '0' || e.target === d) d.close(); else if (v) mostra(i + Number(v)); });
+    d.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') mostra(i + 1); if (e.key === 'ArrowLeft') mostra(i - 1); });
+    d.addEventListener('close', () => b[i].focus());
+  </script>
+</Base>

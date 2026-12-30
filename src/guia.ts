@@ -49,6 +49,8 @@ const F = {
   prato: [prato, 'Prato da casa servido'] as Foto,
 };
 
+export const fotos: Foto[] = [F.fachada, F.grelhado, F.zenaide, F.moqueca, F.ostras, F.historia, F.peixe, F.caipirinha, F.mural, F.camarao, F.pasteis, F.mariscos, F.petiscos, F.peixeGrelhado, F.doce, F.prato];
+
 export const paginas: Pagina[] = [
   {
     rota: 'primeira-vez', nome: 'Primeira vez aqui', resumo: 'Do estacionar ao cafezinho, sem surpresa.',

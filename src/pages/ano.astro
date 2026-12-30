@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import historia from '../fotos/mural-historia.jpg';
+import Base from '../layouts/Base.astro';
+import { hora, sol } from '../sol';
+const verao = 'Alta temporada. Reserve antes e saia cedo de casa.', meia = 'Mais calmo que o verão, bom para a trilha.', tainha = 'Em geral, tempo de tainha na praia.';
+const meses = [['Janeiro', verao], ['Fevereiro', verao], ['Março', 'O movimento diminui e o mar ainda guarda o calor.'], ['Abril', meia], ['Maio', tainha], ['Junho', `${tainha} Os dias mais curtos do ano.`], ['Julho', `${tainha} Férias escolares.`], ['Agosto', 'Frio, moqueca e caldinho de peixe.'], ['Setembro', 'Os dias voltam a crescer.'], ['Outubro', meia], ['Novembro', meia], ['Dezembro', `${verao} Os dias mais longos do ano.`]];
+const linhas = meses.map(([n, t], i) => { const s = sol(2027, i + 1, 15); return { n, t, nasce: hora(s.nasce), poe: hora(s.poe), dura: hora(s.poe - s.nasce).replace('h', ' h ') + ' min' }; });
+const estacoes = [
+  ['Verão', 'A praia enche e a estrada do sul também. Vale reservar a mesa e sair cedo de casa.'],
+  ['Outono', 'A areia fica vazia e a caminhada até a outra ponta rende. Em maio, a vila já olha a água.'],
+  ['Inverno', 'O olheiro vigia o cardume e a canoa fica pronta. É a época de ver o arrasto, se der sorte.'],
+  ['Primavera', 'Dias mais longos e trilha mais fresca que no verão.'],
+];
+---
+<Base titulo="O ano no Pântano do Sul: melhor época, sol e tainha" descricao="Mês a mês no Pântano do Sul, em Florianópolis: a que horas o sol nasce e se põe, quando a praia enche e o tempo da tainha.">
+  <section class="titulo dentro"><h1>O ano na vila</h1><p>Cada época pede uma visita diferente. Veja a que horas o sol se põe e o que costuma acontecer em cada mês.</p></section>
+  <section class="secao dentro">
+    <div class="lista"><h2>As quatro estações</h2><ul>{estacoes.map(([n, d]) => <li><b>{n}</b><span>{d}</span></li>)}</ul></div>
+    <div class="fotos n1"><Image src={historia} alt="Pintura na parede externa: um pescador, um cachorro de quepe e a Capitã no barco" widths={[480, 960]} sizes="(max-width: 860px) 100vw, 560px" /></div>
+  </section>
+  <section class="dentro rola" tabindex="0" aria-label="Tabela dos meses">
+    <table class="ano"><thead><tr><th scope="col">Mês</th><th scope="col">Sol nasce</th><th scope="col">Sol se põe</th><th scope="col">Dia dura</th><th scope="col">Como costuma ser</th></tr></thead>
+      <tbody>{linhas.map((l) => <tr><th scope="row">{l.n}</th><td>{l.nasce}</td><td>{l.poe}</td><td>{l.dura}</td><td>{l.t}</td></tr>)}</tbody></table>
+    <p class="nota">Horários do dia 15 de cada mês, calculados para a praia. As datas oficiais da pesca da tainha mudam todo ano.</p>
+  </section>
+  <section class="chama"><div class="dentro"><h2>Escolheu o mês?</h2><p>A casa abre todos os dias, das 10h às 23h.</p><a class="botao" href="/reservas">Reservar mesa</a></div></section>
+  <script>
+    import { agora } from '../sol';
+    document.querySelectorAll('.ano tbody tr')[agora().mes - 1]?.classList.add('este');
+  </script>
+</Base>
