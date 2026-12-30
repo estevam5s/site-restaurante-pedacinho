@@ -3,6 +3,8 @@ import '@fontsource/lilita-one';
 import '@fontsource-variable/figtree';
 import '../estilo.css';
 import { casa } from '../casa';
+// Abertura animada: gerada por ferramentas/abertura-animada (ficha `restaurante`). Só na página inicial, uma vez por sessão.
+import abertura from '../abertura.html?raw';
 import { paginas } from '../guia';
 interface Props { titulo: string; descricao: string; ceu?: boolean; extra?: object; semIndice?: boolean }
 const { titulo, descricao, ceu = false, extra, semIndice = false } = Astro.props;
@@ -42,6 +44,7 @@ const dados = {
     {extra && <script type="application/ld+json" set:html={JSON.stringify(extra)} is:inline />}
   </head>
   <body>
+    {rota === '/' && <Fragment set:html={abertura} />}
     <a class="pular" href="#conteudo">Ir para o conteúdo</a>
     <header class:list={['topo', { ceu }]}>
       <a class="logo" href="/" aria-label="Pedacinho do Céu, início"><img src="/logo.webp" alt="" width="480" height="381" /></a>
